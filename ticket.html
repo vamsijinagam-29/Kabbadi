@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nadimivalasa Kabaddi Tournament</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head><body>
+<header><h1>నడిమివలస కబడ్డీ టోర్నమెంట్</h1><p>Season 8, 14/01/2027 (భోగి)</p></header><main>
+<div class="ticket"><h2 id="t">Loading ticket</h2><p id="i"></p><div id="qr"></div><p>Take a screenshot and show it at the ground.</p></div></main>
+<script>
+const [id, token] = location.hash.slice(1).split('.');
+fetch('/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ticket', id, token }) })
+  .then(r => r.json()).then(j => {
+    if (j.error) return document.getElementById('t').textContent = j.error;
+    document.getElementById('t').textContent = j.team;
+    document.getElementById('i').textContent = j.id + ', captain ' + j.captain;
+    new QRCode(document.getElementById('qr'), { text: j.id + '.' + j.token, width: 240, height: 240 });
+  });
+</script></body></html>

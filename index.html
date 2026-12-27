@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nadimivalasa Kabaddi Tournament</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script></head><body>
+<header><h1>నడిమివలస కబడ్డీ టోర్నమెంట్</h1><p>Season 8, 14/01/2027 (భోగి)</p></header><main>
+<section id="login"><input id="pin" type="password" placeholder="Organiser PIN"><button onclick="login()">Open</button></section>
+<div id="app" hidden>
+<nav><button class="alt" data-tab="reg">Register</button><button class="alt" data-tab="list">Teams</button><button class="alt" data-tab="scan">Scan</button></nav>
+<form id="reg">
+<input name="team" placeholder="Team name" required>
+<input name="captain" placeholder="Captain name" required>
+<input name="phone" inputmode="numeric" pattern="\d{10}" placeholder="Captain WhatsApp number (10 digits)" required>
+<textarea name="players" rows="8" placeholder="Player names, one per line (7 to 12)" required></textarea>
+<select name="mode"><option>Cash</option><option>UPI</option></select>
+<input name="ref" placeholder="UPI transaction ID (optional)">
+<label class="p"><input type="checkbox" required> ₹400 entry fee received</label>
+<button>Register team</button>
+</form>
+<section id="list" hidden><p id="stats"></p><input id="search" placeholder="Search team, ID or phone" oninput="draw()"><button class="alt" onclick="csv()">Download CSV</button><div id="teams"></div></section>
+<section id="scan" hidden><div id="reader"></div><button onclick="startScan()">Start camera</button><input id="manual" placeholder="Or type team ID, e.g. NKT8-001"><button class="alt" onclick="openTeam($('manual').value.trim().toUpperCase())">Find team</button></section>
+<section id="detail"></section>
+</div></main><script src="app.js"></script></body></html>
